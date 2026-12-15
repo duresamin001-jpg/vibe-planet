@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Theme variables — swapped by the vibe switcher */
+  --c1: #7c3aed; /* violet  */
+  --c2: #ec4899; /* pink    */
+  --c3: #38bdf8; /* electric*/
+  --glow: rgba(168, 85, 247, 0.55);
+}
+
+[data-vibe='pastel'] {
+  --c1: #f0abfc;
+  --c2: #93c5fd;
+  --c3: #fda4af;
+  --glow: rgba(244, 114, 182, 0.45);
+}
+
+[data-vibe='sunset'] {
+  --c1: #fb923c;
+  --c2: #f43f5e;
+  --c3: #a855f7;
+  --glow: rgba(251, 146, 60, 0.5);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #05030f;
+  color: #fff;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--c2);
+  color: #000;
+}
+
+/* ---- Glassmorphism ---- */
+.glass {
+  background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+/* ---- Neon gradient text ---- */
+.text-vibe {
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Glow buttons (min 44px touch target) ---- */
+.btn-glow {
+  min-height: 44px;
+  background: linear-gradient(90deg, var(--c1), var(--c2));
+  box-shadow: 0 0 24px var(--glow), 0 8px 24px rgba(0,0,0,0.4);
+  transition: transform .2s ease, box-shadow .25s ease, filter .2s ease;
+}
+.btn-glow:hover, .btn-glow:focus-visible {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.12);
+  box-shadow: 0 0 40px var(--glow), 0 12px 30px rgba(0,0,0,0.5);
+  outline: none;
+}
+.btn-glow:active { transform: translateY(0) scale(0.98); }
+
+/* ---- Gallery scroll-snap carousel ---- */
+.gallery-track {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.gallery-track::-webkit-scrollbar { display: none; }
+.gallery-track > * { scroll-snap-align: center; }
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
